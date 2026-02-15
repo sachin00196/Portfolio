@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap");
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  color: #0f172a;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  background: radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  color: #ffffff;
+  background-color: #000000;
+  background: radial-gradient(circle at center, #102a2d 0%, #07090a 100%);
+}
+
+/* ⭐ STATIC STARS */
+.stars {
+  background:
+    radial-gradient(60px 6px at 0% 13%, white, transparent),
+    radial-gradient(70px 1px at 0% 13%, white, transparent),
+    radial-gradient(50px 5px at 0% 13%, white, transparent),
+    radial-gradient(40px 3px at 0% 13%, white, transparent),
+    radial-gradient(3px 40px at 0% 13%, white, transparent),
+    radial-gradient(30px 30px at 0% 13%, white, transparent),
+    radial-gradient(5px 50px at 0% 13%, white, transparent),
+    radial-gradient(1px 70px at 0% 13%, white, transparent),
+    radial-gradient(6px 60px at 0% 13%, white, transparent),
+
+    radial-gradient(12px 1px at 20% 30%, rgb(254, 254, 254), transparent),
+    radial-gradient(5px 5px at 20% 30%, white, transparent),
+    radial-gradient(1px 12px at 20% 30%, white, transparent),
+
+    radial-gradient(2px 20px at 90% 40%, white, transparent),
+    radial-gradient(20px 2px at 90% 40%, white, transparent),
+    radial-gradient(9px 9px at 90% 40%, white, transparent),
+
+    radial-gradient(2px 20px at 81% 35%, white, transparent),
+    radial-gradient(20px 2px at 81% 35%, white, transparent),
+    radial-gradient(9px 9px at 81% 35%, white, transparent),
+    
+    radial-gradient(2px 20px at 2% 95%, white, transparent),
+    radial-gradient(20px 2px at 2% 95%, white, transparent),
+    radial-gradient(9px 9px at 2% 95%, white, transparent),
+
+    radial-gradient(7px 1px at 40% 80%, white, transparent),
+    radial-gradient(1px 7px at 40% 80%, white, transparent),
+
+    radial-gradient(1px 20px at 70% 90%, white, transparent),
+    radial-gradient(13px 4px at 70% 90%, white, transparent),
+    radial-gradient(8px 8px at 70% 90%, white, transparent),
+    radial-gradient(4px 13px at 70% 90%, white, transparent),
+    radial-gradient(20px 1px at 70% 90%, white, transparent),
+
+    radial-gradient(1px 8px at 10% 60%, white, transparent),
+    radial-gradient(4px 4px at 10% 60%, white, transparent),
+    radial-gradient(8px 1px at 10% 60%, white, transparent),
+
+    radial-gradient(10px 1px at 50% 20%, white, transparent),
+    radial-gradient(2px 2px at 50% 20%, white, transparent),
+    radial-gradient(1px 10px at 50% 20%, white, transparent);
+}
+
+html:not(.dark) .stars {
+  filter: invert(1);
+}
+
+/* 🌠 Realistic Meteor */
+
+.shooting-star {
+  position: absolute;
+  width: 150px;
+  height: 3px;
+  background: linear-gradient(
+    to left,
+    white 0%,
+    rgba(255, 255, 255, 0.8) 20%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  transform: rotate(135deg);
+  opacity: 0;
+  animation: shoot 10s linear infinite;
+}
+
+html:not(.dark) .shooting-star {
+  filter: invert(1);
+}
+
+.delay-2 {
+  animation-delay: 2s;
+}
+
+.delay-4 {
+  animation-delay: 4s;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translate(0, 0) rotate(135deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  80% {
+    transform: translate(-700px, 700px) rotate(135deg);
+    opacity: 0;
+  }
+
+  90% {
+    transform: translate(-700px, 700px) rotate(135deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(-800px, 800px) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* 🌠 Realistic Meteor */
+.continuestar {
+  animation: shootnext 10s linear infinite;
+}
+
+@keyframes shootnext {
+  0% {
+    transform: translate(0, 0) rotate(135deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0;
+  }
+
+  80% {
+    transform: translate(-700px, 700px) rotate(135deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-800px, 800px) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+/* Footer Styles */
+.footer {
+  background-color: #f8fafc;
+  color: #0f172a;
+  padding: 20px 0;
+  text-align: center;
+  font-family: "Arial", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark .footer {
+  background-color: #111;
+  color: #fff;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.footer-links {
+  margin-top: 10px;
+}
+
+.footer-links a {
+  color: #00bcd4; /* accent color */
+  margin: 0 10px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff4081; /* hover color */
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .footer-links a {
+    display: block;
+    margin: 5px 0;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
